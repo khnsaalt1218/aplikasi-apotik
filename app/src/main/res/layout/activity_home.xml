@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_light">
+
+    <!-- Header: Logo Baru (logo_ami_farma.jpeg) + Teks Sistem -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardElevation="4dp"
+        app:cardCornerRadius="0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="12dp"
+            android:background="@color/white">
+
+            <!-- Menggunakan logo_ami_farma.jpeg sesuai permintaan -->
+            <ImageView
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:src="@drawable/logo_ami_farma"
+                android:scaleType="centerInside"
+                android:contentDescription="Logo Ami Farma Header" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="APOTEK AMI FARMA"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/primary_tosca"
+                android:layout_marginStart="12dp"/>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Search Bar -->
+            <EditText
+                android:id="@+id/etSearch"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/bg_search_rounded"
+                android:hint="Cari obat..."
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:textColor="@color/black"
+                android:drawableStart="@android:drawable/ic_menu_search"
+                android:drawablePadding="8dp"
+                android:layout_marginBottom="24dp"/>
+
+            <!-- Kategori -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="24dp">
+                <LinearLayout android:id="@+id/menuObat" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical">
+                    <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@android:drawable/ic_menu_sort_alphabetically" app:tint="@color/primary_tosca"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Obat" android:textSize="12sp"/>
+                </LinearLayout>
+                <LinearLayout android:id="@+id/menuVitamin" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical">
+                    <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@android:drawable/ic_menu_today" app:tint="@color/accent_blue"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Vitamin" android:textSize="12sp"/>
+                </LinearLayout>
+                <LinearLayout android:id="@+id/menuHerbal" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical">
+                    <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@android:drawable/ic_menu_directions" app:tint="#4CAF50"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Herbal" android:textSize="12sp"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- SECTION PRODUK -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pilihan Produk" android:textStyle="bold" android:textSize="18sp" android:layout_marginBottom="12dp"/>
+
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="2"
+                android:layout_marginBottom="32dp">
+
+                <!-- Produk 1 -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="8dp"
+                    app:cardCornerRadius="12dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp" android:gravity="center">
+                        <ImageView
+                            android:layout_width="100dp"
+                            android:layout_height="100dp"
+                            android:src="@android:drawable/ic_menu_gallery"
+                            android:scaleType="centerInside"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Paracetamol" android:textStyle="bold" android:layout_marginTop="8dp"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Rp 12.000" android:textColor="@color/primary_tosca"/>
+                        <Button android:id="@+id/btnBeliObat1" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tambah Keranjang" android:layout_marginTop="8dp" android:textSize="10sp" android:padding="4dp" android:textAllCaps="false"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Produk 2 -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="8dp"
+                    app:cardCornerRadius="12dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp" android:gravity="center">
+                        <ImageView
+                            android:layout_width="100dp"
+                            android:layout_height="100dp"
+                            android:src="@android:drawable/ic_menu_gallery"
+                            android:scaleType="centerInside"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Vitamin C" android:textStyle="bold" android:layout_marginTop="8dp"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Rp 35.000" android:textColor="@color/primary_tosca"/>
+                        <Button android:id="@+id/btnBeliVitamin" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tambah Keranjang" android:layout_marginTop="8dp" android:textSize="10sp" android:padding="4dp" android:textAllCaps="false"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Produk 3 -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="8dp"
+                    app:cardCornerRadius="12dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp" android:gravity="center">
+                        <ImageView
+                            android:layout_width="100dp"
+                            android:layout_height="100dp"
+                            android:src="@android:drawable/ic_menu_gallery"
+                            android:scaleType="centerInside"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tolak Angin" android:textStyle="bold" android:layout_marginTop="8dp"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Rp 5.000" android:textColor="@color/primary_tosca"/>
+                        <Button android:id="@+id/btnBeliHerbal" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tambah Keranjang" android:layout_marginTop="8dp" android:textSize="10sp" android:padding="4dp" android:textAllCaps="false"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+            </GridLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
