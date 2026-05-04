@@ -8,23 +8,25 @@ import android.view.ViewGroup
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 
+// Data class untuk menampung Nama dan Harga produk
+data class CartItem(val name: String, val price: Int)
+
 class CartActivity : AppCompatActivity() {
 
     companion object {
-        val cartItems = ArrayList<String>()
+        // List sekarang menampung object CartItem (Nama + Harga)
+        val cartItems = ArrayList<CartItem>()
     }
 
     private lateinit var gvCart: GridView
     private lateinit var layoutEmptyCart: LinearLayout
     private lateinit var layoutCheckout: View
     private lateinit var tvTotalPrice: TextView
-    private lateinit var adapter: CartAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_cart)
 
-        // Inisialisasi View (Ganti lvCart ke gvCart)
         gvCart = findViewById(R.id.gvCart)
         layoutEmptyCart = findViewById(R.id.layoutEmptyCart)
         layoutCheckout = findViewById(R.id.layoutCheckout)
@@ -50,30 +52,34 @@ class CartActivity : AppCompatActivity() {
             gvCart.visibility = View.VISIBLE
             layoutCheckout.visibility = View.VISIBLE
 
-            adapter = CartAdapter(this, cartItems)
+            val adapter = CartAdapter(this, cartItems)
             gvCart.adapter = adapter
 
-            val total = cartItems.size * 25000
-            tvTotalPrice.text = "Rp $total"
+            // Hitung total harga asli dari semua item di keranjang
+            val total = cartItems.sumOf { it.price }
+            tvTotalPrice.text = "Rp ${String.format("%,d", total).replace(',', '.')}"
         }
     }
 
-    inner class CartAdapter(context: Context, private val items: ArrayList<String>) :
-        ArrayAdapter<String>(context, R.layout.item_cart, items) {
+    inner class CartAdapter(context: Context, private val items: ArrayList<CartItem>) :
+        ArrayAdapter<CartItem>(context, R.layout.item_cart, items) {
 
         override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
             val view = convertView ?: LayoutInflater.from(context).inflate(R.layout.item_cart, parent, false)
 
             val tvName = view.findViewById<TextView>(R.id.tvProductName)
+            val tvPrice = view.findViewById<TextView>(R.id.tvProductPrice) // Kita akan tambah ID ini di XML
             val btnDelete = view.findViewById<ImageButton>(R.id.btnDelete)
 
-            tvName.text = items[position]
+            val currentItem = items[position]
+            tvName.text = currentItem.name
+            tvPrice.text = "Rp ${String.format("%,d", currentItem.price).replace(',', '.')}"
 
             btnDelete.setOnClickListener {
                 items.removeAt(position)
                 notifyDataSetChanged()
                 updateUI()
-                Toast.makeText(context, "Produk dihapus", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, "${currentItem.name} dihapus", Toast.LENGTH_SHORT).show()
             }
 
             return view

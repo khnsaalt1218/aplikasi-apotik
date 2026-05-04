@@ -43,27 +43,29 @@ class CartFragment : Fragment(R.layout.activity_cart) {
             gvCart.visibility = View.VISIBLE
             layoutCheckout.visibility = View.VISIBLE
 
+            // Gunakan Adapter yang mendukung data Nama + Harga
             val adapter = CartGridAdapter(requireContext(), CartActivity.cartItems)
             gvCart.adapter = adapter
             
-            // Simulasi hitung total (misal harga flat 25rb atau hitung berdasar item)
-            // Untuk simulasi ini kita gunakan harga rata-rata
-            val total = CartActivity.cartItems.size * 25000
+            // Hitung total harga asli dari data produk
+            val total = CartActivity.cartItems.sumOf { it.price }
             tvTotalPrice.text = "Rp ${String.format("%,d", total).replace(',', '.')}"
         }
     }
 
-    inner class CartGridAdapter(context: Context, private val items: ArrayList<String>) : 
-        ArrayAdapter<String>(context, R.layout.item_cart, items) {
+    inner class CartGridAdapter(context: Context, private val items: ArrayList<CartItem>) : 
+        ArrayAdapter<CartItem>(context, R.layout.item_cart, items) {
 
         override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
             val view = convertView ?: LayoutInflater.from(context).inflate(R.layout.item_cart, parent, false)
             
             val tvName = view.findViewById<TextView>(R.id.tvProductName)
+            val tvPrice = view.findViewById<TextView>(R.id.tvProductPrice)
             val btnDelete = view.findViewById<ImageButton>(R.id.btnDelete)
-            val imgProduct = view.findViewById<ImageView>(R.id.imgProduct) // Pastikan ID ini ada di item_cart.xml
-
-            tvName.text = items[position]
+            
+            val currentItem = items[position]
+            tvName.text = currentItem.name
+            tvPrice.text = "Rp ${String.format("%,d", currentItem.price).replace(',', '.')}"
             
             btnDelete.setOnClickListener {
                 items.removeAt(position)

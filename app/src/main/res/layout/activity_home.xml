@@ -6,13 +6,12 @@
     android:orientation="vertical"
     android:background="@color/bg_light">
 
-    <!-- Header: Logo Baru (logo_ami_farma.jpeg) + Teks Sistem -->
+    <!-- Header -->
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:cardElevation="4dp"
         app:cardCornerRadius="0dp">
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -20,15 +19,11 @@
             android:gravity="center_vertical"
             android:padding="12dp"
             android:background="@color/white">
-
-            <!-- Menggunakan logo_ami_farma.jpeg sesuai permintaan -->
             <ImageView
                 android:layout_width="50dp"
                 android:layout_height="50dp"
                 android:src="@drawable/logo_ami_farma"
-                android:scaleType="centerInside"
-                android:contentDescription="Logo Ami Farma Header" />
-
+                android:scaleType="centerInside" />
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -65,7 +60,7 @@
                 android:drawablePadding="8dp"
                 android:layout_marginBottom="24dp"/>
 
-            <!-- Kategori -->
+            <!-- Kategori (INI YANG TADI HILANG) -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -85,7 +80,7 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- SECTION PRODUK -->
+            <!-- Pilihan Produk -->
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pilihan Produk" android:textStyle="bold" android:textSize="18sp" android:layout_marginBottom="12dp"/>
 
             <GridLayout
@@ -96,17 +91,14 @@
 
                 <!-- Produk 1 -->
                 <androidx.cardview.widget.CardView
+                    android:id="@+id/cardObat1"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
                     android:layout_margin="8dp"
                     app:cardCornerRadius="12dp">
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp" android:gravity="center">
-                        <ImageView
-                            android:layout_width="100dp"
-                            android:layout_height="100dp"
-                            android:src="@android:drawable/ic_menu_gallery"
-                            android:scaleType="centerInside"/>
+                        <ImageView android:layout_width="80dp" android:layout_height="80dp" android:src="@drawable/img" android:scaleType="centerInside"/>
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Paracetamol" android:textStyle="bold" android:layout_marginTop="8dp"/>
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Rp 12.000" android:textColor="@color/primary_tosca"/>
                         <Button android:id="@+id/btnBeliObat1" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tambah Keranjang" android:layout_marginTop="8dp" android:textSize="10sp" android:padding="4dp" android:textAllCaps="false"/>
@@ -115,36 +107,46 @@
 
                 <!-- Produk 2 -->
                 <androidx.cardview.widget.CardView
+                    android:id="@+id/cardObat2"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
                     android:layout_margin="8dp"
                     app:cardCornerRadius="12dp">
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp" android:gravity="center">
-                        <ImageView
-                            android:layout_width="100dp"
-                            android:layout_height="100dp"
-                            android:src="@android:drawable/ic_menu_gallery"
-                            android:scaleType="centerInside"/>
+                        <ImageView android:layout_width="80dp" android:layout_height="80dp" android:src="@drawable/img" android:scaleType="centerInside"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Amoxicillin" android:textStyle="bold" android:layout_marginTop="8dp"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Rp 25.000" android:textColor="@color/primary_tosca"/>
+                        <Button android:id="@+id/btnBeliObat2" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tambah Keranjang" android:layout_marginTop="8dp" android:textSize="10sp" android:padding="4dp" android:textAllCaps="false"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Produk 3 -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardVitamin"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="8dp"
+                    app:cardCornerRadius="12dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp" android:gravity="center">
+                        <ImageView android:layout_width="80dp" android:layout_height="80dp" android:src="@drawable/img" android:scaleType="centerInside"/>
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Vitamin C" android:textStyle="bold" android:layout_marginTop="8dp"/>
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Rp 35.000" android:textColor="@color/primary_tosca"/>
                         <Button android:id="@+id/btnBeliVitamin" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tambah Keranjang" android:layout_marginTop="8dp" android:textSize="10sp" android:padding="4dp" android:textAllCaps="false"/>
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- Produk 3 -->
+                <!-- Produk 4 -->
                 <androidx.cardview.widget.CardView
+                    android:id="@+id/cardHerbal"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
                     android:layout_margin="8dp"
                     app:cardCornerRadius="12dp">
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp" android:gravity="center">
-                        <ImageView
-                            android:layout_width="100dp"
-                            android:layout_height="100dp"
-                            android:src="@android:drawable/ic_menu_gallery"
-                            android:scaleType="centerInside"/>
+                        <ImageView android:layout_width="80dp" android:layout_height="80dp" android:src="@drawable/img" android:scaleType="centerInside"/>
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tolak Angin" android:textStyle="bold" android:layout_marginTop="8dp"/>
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Rp 5.000" android:textColor="@color/primary_tosca"/>
                         <Button android:id="@+id/btnBeliHerbal" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tambah Keranjang" android:layout_marginTop="8dp" android:textSize="10sp" android:padding="4dp" android:textAllCaps="false"/>
